@@ -1,0 +1,69 @@
+[debug] [2025-11-27T00:30:39.180Z] ----------------------------------------------------------------------
+[debug] [2025-11-27T00:30:39.188Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\yeosa\AppData\Local\npm-cache\_npx\7750544ccf494d8b\node_modules\firebase-tools\lib\bin\firebase.js login --no-localhost
+[debug] [2025-11-27T00:30:39.189Z] CLI Version:   14.26.0
+[debug] [2025-11-27T00:30:39.189Z] Platform:      win32
+[debug] [2025-11-27T00:30:39.189Z] Node Version:  v24.11.1
+[debug] [2025-11-27T00:30:39.189Z] Time:          Thu Nov 27 2025 09:30:39 GMT+0900 (대한민국 표준시)
+[debug] [2025-11-27T00:30:39.189Z] ----------------------------------------------------------------------
+[debug] 
+[info] i  The Firebase CLI’s MCP server feature can optionally make use of Gemini in Firebase. Learn more about Gemini in Firebase and how it uses your data: https://firebase.google.com/docs/gemini-in-firebase#how-gemini-in-firebase-uses-your-data 
+[info] 
+[info] i  Firebase optionally collects CLI and Emulator Suite usage and error reporting information to help improve our products. Data is collected in accordance with Google's privacy policy (https://policies.google.com/privacy) and is not used to identify you. 
+[debug] [2025-11-27T00:32:15.697Z] >>> [apiv2][query] POST https://auth.firebase.tools/attest [none]
+[debug] [2025-11-27T00:32:15.698Z] >>> [apiv2][body] POST https://auth.firebase.tools/attest {"session_id":"bfbbdba5-b46e-451f-9153-ff9106006409"}
+[debug] [2025-11-27T00:32:16.415Z] <<< [apiv2][status] POST https://auth.firebase.tools/attest 200
+[debug] [2025-11-27T00:32:16.415Z] <<< [apiv2][body] POST https://auth.firebase.tools/attest {"token":"Tfn7zB65qbWsyBLNsGdD95DkcelrqU14DWdEs8CSRWk"}
+[info] 
+[info] To sign in to the Firebase CLI:
+[info] 
+[info] 1. Take note of your session ID:
+[info] 
+[info]    BFBBD
+[info] 
+[info] 2. Visit the URL below on any device and follow the instructions to get your code:
+[info] 
+[info]    https://auth.firebase.tools/login?code_challenge=aX-ZZzXCCPQCkRw3ItxnDv-YF3wc-25-tOCk4yYmYX0&session=bfbbdba5-b46e-451f-9153-ff9106006409&attest=Tfn7zB65qbWsyBLNsGdD95DkcelrqU14DWdEs8CSRWk
+[info] 
+[info] 3. Paste or enter the authorization code below once you have it:
+[info] 
+[debug] [2025-11-27T00:33:13.244Z] ExitPromptError: User force closed the prompt with SIGINT
+    at Interface.sigint (C:\Users\yeosa\AppData\Local\npm-cache\_npx\7750544ccf494d8b\node_modules\@inquirer\core\dist\commonjs\lib\create-prompt.js:101:37)
+    at Interface.emit (node:events:508:28)
+    at Interface.emit (node:domain:489:12)
+    at [_ttyWrite] [as _ttyWrite] (node:internal/readline/interface:1317:18)
+    at ReadStream.onkeypress (node:internal/readline/interface:284:20)
+    at ReadStream.emit (node:events:520:35)
+    at ReadStream.emit (node:domain:489:12)
+    at emitKeys (node:internal/readline/utils:371:14)
+    at emitKeys.next (<anonymous>)
+    at ReadStream.onData (node:internal/readline/emitKeypressEvents:64:36)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2025-11-27T00:39:17.736Z] ----------------------------------------------------------------------
+[debug] [2025-11-27T00:39:17.746Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\yeosa\AppData\Local\npm-cache\_npx\7750544ccf494d8b\node_modules\firebase-tools\lib\bin\firebase.js login --no-localhost
+[debug] [2025-11-27T00:39:17.747Z] CLI Version:   14.26.0
+[debug] [2025-11-27T00:39:17.747Z] Platform:      win32
+[debug] [2025-11-27T00:39:17.747Z] Node Version:  v24.11.1
+[debug] [2025-11-27T00:39:17.747Z] Time:          Thu Nov 27 2025 09:39:17 GMT+0900 (대한민국 표준시)
+[debug] [2025-11-27T00:39:17.747Z] ----------------------------------------------------------------------
+[debug] 
+[info] i  The Firebase CLI’s MCP server feature can optionally make use of Gemini in Firebase. Learn more about Gemini in Firebase and how it uses your data: https://firebase.google.com/docs/gemini-in-firebase#how-gemini-in-firebase-uses-your-data 
+[info] 
+[info] i  Firebase optionally collects CLI and Emulator Suite usage and error reporting information to help improve our products. Data is collected in accordance with Google's privacy policy (https://policies.google.com/privacy) and is not used to identify you. 
+[debug] [2025-11-27T00:41:45.621Z] >>> [apiv2][query] POST https://auth.firebase.tools/attest [none]
+[debug] [2025-11-27T00:41:45.621Z] >>> [apiv2][body] POST https://auth.firebase.tools/attest {"session_id":"8f3dbbfb-8117-498e-85b4-cafb2cc425c2"}
+[debug] [2025-11-27T00:41:46.623Z] <<< [apiv2][status] POST https://auth.firebase.tools/attest 200
+[debug] [2025-11-27T00:41:46.623Z] <<< [apiv2][body] POST https://auth.firebase.tools/attest {"token":"MdR4BbEhqRtJlIWN9ruoV4RU1mCrBVcjsIh3XMWHfIk"}
+[info] 
+[info] To sign in to the Firebase CLI:
+[info] 
+[info] 1. Take note of your session ID:
+[info] 
+[info]    8F3DB
+[info] 
+[info] 2. Visit the URL below on any device and follow the instructions to get your code:
+[info] 
+[info]    https://auth.firebase.tools/login?code_challenge=sTmg_usV0fe9Acr9w9lvYDqvCxxN0oCO1_rLLQe2rHk&session=8f3dbbfb-8117-498e-85b4-cafb2cc425c2&attest=MdR4BbEhqRtJlIWN9ruoV4RU1mCrBVcjsIh3XMWHfIk
+[info] 
+[info] 3. Paste or enter the authorization code below once you have it:
+[info] 

@@ -1,8 +1,9 @@
-// app/firebase.ts (Firebase 연결 초기화)
+// app/firebase.ts 파일 전체 (Storage 연결 복구)
 
 import { initializeApp, getApps } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
+import { getStorage } from "firebase/storage"; // 👈 [복구] getStorage 임포트
 
 // .env.local에 저장된 환경 변수를 사용하여 Firebase 설정
 const firebaseConfig = {
@@ -23,5 +24,6 @@ if (!getApps().length) {
 }
 
 // 🌐 서비스 내보내기
-export const db = getFirestore(firebaseApp);   // 데이터베이스
-export const auth = getAuth(firebaseApp);     // 사용자 인증
+export const db = getFirestore(firebaseApp);
+export const auth = getAuth(firebaseApp);
+export const storage = getStorage(firebaseApp); // 👈 [복구] storage 서비스 내보내기

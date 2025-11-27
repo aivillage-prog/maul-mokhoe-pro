@@ -3,7 +3,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Send, Loader2, User, Bot, Plus, X, MessageCircle } from 'lucide-react';
+import { Send, Loader2, User, Bot, Plus, X, MessageCircle, Menu } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { User as FirebaseUser } from 'firebase/auth';
 import { db } from '@/app/firebase';
@@ -211,8 +211,8 @@ export default function ChatInterface({ user, sessionId, startNewChat, isSidebar
                                 {msg.role === 'user' ? <User size={16} /> : <Bot size={16} />}
                             </div>
                             <div className={`p-3.5 rounded-2xl text-sm leading-relaxed shadow-sm whitespace-pre-wrap ${msg.role === 'user'
-                                    ? 'bg-green-600 text-white rounded-tr-none'
-                                    : 'bg-white text-gray-800 border border-green-100 rounded-tl-none'
+                                ? 'bg-green-600 text-white rounded-tr-none'
+                                : 'bg-white text-gray-800 border border-green-100 rounded-tl-none'
                                 }`}>
                                 <ReactMarkdown>{msg.content}</ReactMarkdown>
                             </div>

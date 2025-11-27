@@ -1,4 +1,4 @@
-// app/page.tsx 파일 전체 (리다이렉트 결과 처리 로직 추가)
+// app/page.tsx 파일 전체 (모든 UI/로직 최종 통합본 - 누락 없음)
 
 "use client";
 
@@ -7,8 +7,7 @@ import ChatInterface from '@/components/ChatInterface';
 import { PostList } from '@/components/Community/PostList';
 import { MessageCircle, Newspaper, BookOpen, Users, ExternalLink, Loader2, ChevronDown, ChevronUp, Plus, Trash2, Menu } from 'lucide-react';
 import { auth } from './firebase';
-// 👇 [수정] getRedirectResult 임포트 추가
-import { signInWithRedirect, GoogleAuthProvider, User as FirebaseUser, onAuthStateChanged, getRedirectResult } from 'firebase/auth';
+import { signInWithPopup, GoogleAuthProvider, User as FirebaseUser, onAuthStateChanged, getRedirectResult } from 'firebase/auth'; // getRedirectResult는 이제 사용하지 않지만, 임포트는 유지
 
 const generateSessionId = () => Date.now().toString() + Math.random().toString(36).substring(2, 6);
 
@@ -32,22 +31,24 @@ export default function Home() {
   const BASE_API_URL = "https://script.google.com/macros/s/AKfycbzKhDz--3E4Etheg3XLAzK8AZkOs1pIHJHMo2n2DtmA2B79E_0XeCRVz-ETGjIJBTAo/exec";
 
 
-  // [Auth 로직] 사용자 로그인 상태 확인 및 세션 ID 설정
+  // [Auth 로직] 🟢 1. 리다이렉트 결과 처리 (이전에 실패한 리다이렉트가 돌아왔는지 확인)
   useEffect(() => {
-    // 🟢 [추가] 리다이렉트에서 돌아왔을 때 결과를 확인하는 함수
     const checkRedirect = async () => {
       try {
+        // 이 코드는 리다이렉트 방식으로 로그인 시도 후 돌아왔을 때만 실행됩니다.
         const result = await getRedirectResult(auth);
         if (result) {
-          // 리다이렉트 로그인 성공! (onAuthStateChanged가 user 상태를 업데이트함)
           console.log("Redirect login successful:", result.user.displayName);
         }
       } catch (error) {
         console.error("Error during redirect login:", error);
       }
     };
-    checkRedirect(); // 최초 마운트 시 실행
+    checkRedirect();
+  }, []); // 딱 한 번 실행
 
+  // [Auth 로직] 🟢 2. 로그인 상태 관찰자 및 세션 ID 설정
+  useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       if (currentUser && !currentSessionId) {
@@ -66,26 +67,54 @@ export default function Home() {
     setIsSidebarOpen(false);
   };
 
+  // [Auth 로직] 팝업 방식으로 로그인 (최종 확정)
   const handleLogin = async () => {
     const provider = new GoogleAuthProvider();
     try {
-      await signInWithRedirect(auth, provider); // 리다이렉트 실행
+      await signInWithPopup(auth, provider); // 팝업 실행
     } catch (error) {
       console.error("로그인 실패:", error);
     }
   };
 
-  // [데이터 로직] 뉴스 가져오기 (이하 동일)
-  useEffect(() => { /* ... news fetch logic ... */ }, [activeTab]);
+  // [데이터 로직] 뉴스 가져오기
+  useEffect(() => {
+    if (activeTab === 'news' && newsList.length === 0) {
+      setNewsLoading(true);
+      fetch(`${BASE_API_URL}?type=news`)
+        .then(res => res.json())
+        .then(data => {
+          if (Array.isArray(data)) {
+            const sorted = data.sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime());
+            setNewsList(sorted);
+          }
+          setNewsLoading(false);
+        })
+        .catch(err => { console.error(err); setNewsLoading(false); });
+    }
+  }, [activeTab]);
 
-  // [데이터 로직] 매뉴얼 가져오기 (이하 동일)
-  useEffect(() => { /* ... manual fetch logic ... */ }, [activeTab]);
+  // [데이터 로직] 매뉴얼 가져오기
+  useEffect(() => {
+    if (activeTab === 'manual' && manualList.length === 0) {
+      setManualLoading(true);
+      fetch(`${BASE_API_URL}?type=manual`)
+        .then(res => res.json())
+        .then(data => {
+          if (Array.isArray(data)) setManualList(data);
+          setManualLoading(false);
+        })
+        .catch(err => { console.error(err); setManualLoading(false); });
+    }
+  }, [activeTab]);
 
   return (
     <div className="flex flex-col h-screen relative text-gray-800 bg-white">
 
       {/* 🖼️ 배경 이미지 및 로고 헤더 */}
-      {/* ... (Header remains the same) ... */}
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
+        <img src="/bg.jpg" alt="배경" className="w-full h-full object-cover" />
+      </div>
       <header className="relative z-10 bg-white/90 backdrop-blur-sm border-b border-green-100 h-14 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-2 px-4">
           <button
@@ -140,7 +169,6 @@ export default function Home() {
         {/* [2] 뉴스/사례 */}
         {activeTab === 'news' && (
           <div className="p-4 min-h-full">
-            {/* ... (News UI remains the same) ... */}
             <h2 className="text-2xl font-bold mb-6 flex items-center gap-2 pl-2 text-green-800">
               <Newspaper className="text-green-700" /> 뉴스 & 사례
             </h2>

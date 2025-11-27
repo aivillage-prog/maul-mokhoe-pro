@@ -263,6 +263,13 @@ export default function Home() {
         )}
       </main>
 
+      {/* 🟢 [추가] 면책 조항 및 보안 고지 (Disclaimer) */}
+      <div className="fixed bottom-16 left-0 w-full bg-green-50/70 border-t border-green-100 p-2 text-center text-xs text-gray-600 z-50 shadow-inner">
+        <p className="max-w-md mx-auto">
+          ⚠️ **면책 조항:** AI 멘토의 조언은 참고용이며, **최종적인 결정은 반드시 전문적인 판단을 거치십시오.**
+        </p>
+      </div>
+
       {/* 하단 내비게이션 */}
       <nav className="fixed bottom-0 w-full bg-white/95 backdrop-blur-lg border-t border-green-100 safe-area-bottom shadow-[0_-5px_20px_rgba(0,0,0,0.03)] z-50">
         <div className="flex justify-around items-center h-16 max-w-md mx-auto">
